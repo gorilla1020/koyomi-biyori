@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>こよみ日和 アイコン生成</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      font-family: -apple-system, sans-serif;
+      background: #1a1a1a;
+      color: white;
+    }
+    .canvas-container {
+      display: flex;
+      gap: 25px;
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 1400px;
+    }
+    .icon-option {
+      text-align: center;
+    }
+    canvas {
+      border-radius: 90px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    canvas:hover {
+      transform: scale(1.05);
+    }
+    h3 {
+      margin: 12px 0 5px;
+      font-weight: 400;
+      font-size: 14px;
+    }
+    .selected {
+      box-shadow: 0 0 0 4px #FFD700;
+    }
+    button {
+      margin: 30px;
+      padding: 15px 40px;
+      font-size: 18px;
+      cursor: pointer;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      border: none;
+      border-radius: 30px;
+      font-weight: 600;
+    }
+    button:hover {
+      opacity: 0.9;
+    }
+    h1 {
+      font-weight: 300;
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+    p {
+      color: #888;
+      margin-bottom: 30px;
+    }
+  </style>
+</head>
+<body>
+  <h1>こよみ日和 アイコン</h1>
+  <p>2行配置 カラーバリエーション</p>
+
+  <div class="canvas-container">
+    <div class="icon-option">
+      <canvas id="icon1" width="350" height="350" onclick="selectIcon(1)"></canvas>
+      <h3>赤紫（元）</h3>
+    </div>
+    <div class="icon-option">
+      <canvas id="icon2" width="350" height="350" onclick="selectIcon(2)"></canvas>
+      <h3>朝焼け</h3>
+    </div>
+    <div class="icon-option">
+      <canvas id="icon3" width="350" height="350" onclick="selectIcon(3)"></canvas>
+      <h3>夕暮れ</h3>
+    </div>
+    <div class="icon-option">
+      <canvas id="icon4" width="350" height="350" onclick="selectIcon(4)"></canvas>
+      <h3>藍色</h3>
+    </div>
+    <div class="icon-option">
+      <canvas id="icon5" width="350" height="350" onclick="selectIcon(5)"></canvas>
+      <h3>桜</h3>
+    </div>
+    <div class="icon-option">
+      <canvas id="icon6" width="350" height="350" onclick="selectIcon(6)"></canvas>
+      <h3>深緑</h3>
+    </div>
+    <div class="icon-option">
+      <canvas id="icon7" width="350" height="350" onclick="selectIcon(7)"></canvas>
+      <h3>紺金</h3>
+    </div>
+    <div class="icon-option">
+      <canvas id="icon8" width="350" height="350" onclick="selectIcon(8)"></canvas>
+      <h3>珊瑚</h3>
+    </div>
+  </div>
+
+  <button onclick="downloadIcon()">ダウンロード (1024×1024)</button>
+
+  <canvas id="output" width="1024" height="1024" style="display:none;"></canvas>
+
+  <script>
+    let selectedIcon = 1;
+
+    function selectIcon(num) {
+      document.querySelectorAll('canvas').forEach(c => c.classList.remove('selected'));
+      document.getElementById('icon' + num).classList.add('selected');
+      selectedIcon = num;
+    }
+
+    // カラーテーマ
+    const themes = {
+      1: { // 赤紫（元）
+        gradient: ['#C0392B', '#8E44AD'],
+        moon: 'rgba(255,255,255,0.1)',
+        text: '#FFFFFF'
+      },
+      2: { // 朝焼け
+        gradient: ['#FF6B6B', '#FFC93C'],
+        moon: 'rgba(255,255,255,0.15)',
+        text: '#FFFFFF'
+      },
+      3: { // 夕暮れ
+        gradient: ['#2C3E50', '#E74C3C', '#F39C12'],
+        moon: 'rgba(255,255,255,0.12)',
+        text: '#FFFFFF'
+      },
+      4: { // 藍色
+        gradient: ['#1a365d', '#2b6cb0'],
+        moon: 'rgba(255,255,255,0.08)',
+        text: '#FFFFFF'
+      },
+      5: { // 桜
+        gradient: ['#FDA7DF', '#D980FA'],
+        moon: 'rgba(255,255,255,0.2)',
+        text: '#FFFFFF'
+      },
+      6: { // 深緑
+        gradient: ['#134E5E', '#71B280'],
+        moon: 'rgba(255,255,255,0.1)',
+        text: '#FFFFFF'
+      },
+      7: { // 紺金
+        gradient: ['#1A1A2E', '#16213E'],
+        moon: 'none',
+        text: '#FFD700',
+        accent: true
+      },
+      8: { // 珊瑚
+        gradient: ['#FF7F50', '#FF6B6B'],
+        moon: 'rgba(255,255,255,0.15)',
+        text: '#FFFFFF'
+      }
+    };
+
+    function drawIcon(canvas, themeNum, scale = 1) {
+      const ctx = canvas.getContext('2d');
+      const size = canvas.width;
+      const theme = themes[themeNum];
+      ctx.clearRect(0, 0, size, size);
+
+      // 背景グラデーション
+      const gradient = ctx.createLinearGradient(0, 0, size, size);
+      if (theme.gradient.length === 2) {
+        gradient.addColorStop(0, theme.gradient[0]);
+        gradient.addColorStop(1, theme.gradient[1]);
+      } else {
+        gradient.addColorStop(0, theme.gradient[0]);
+        gradient.addColorStop(0.5, theme.gradient[1]);
+        gradient.addColorStop(1, theme.gradient[2]);
+      }
+      ctx.fillStyle = gradient;
+      roundRect(ctx, 0, 0, size, size, size * 0.22);
+      ctx.fill();
+
+      // 月の装飾
+      if (theme.moon !== 'none') {
+        ctx.fillStyle = theme.moon;
+        ctx.beginPath();
+        ctx.arc(size * 0.78, size * 0.22, size * 0.18, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 紺金テーマの場合、金の円を追加
+      if (theme.accent) {
+        ctx.strokeStyle = '#FFD700';
+        ctx.lineWidth = 3 * scale;
+        ctx.beginPath();
+        ctx.arc(size * 0.78, size * 0.22, size * 0.15, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = theme.text;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      // 「こよみ」
+      ctx.font = `400 ${90 * scale}px "Hiragino Mincho ProN", serif`;
+      ctx.fillText('こよみ', size/2, size * 0.38);
+
+      // 「日和」
+      ctx.font = `600 ${110 * scale}px "Hiragino Mincho ProN", serif`;
+      ctx.fillText('日和', size/2, size * 0.65);
+    }
+
+    function roundRect(ctx, x, y, width, height, radius) {
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.lineTo(x + width - radius, y);
+      ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+      ctx.lineTo(x + width, y + height - radius);
+      ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+      ctx.lineTo(x + radius, y + height);
+      ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+      ctx.lineTo(x, y + radius);
+      ctx.quadraticCurveTo(x, y, x + radius, y);
+      ctx.closePath();
+    }
+
+    function downloadIcon() {
+      const output = document.getElementById('output');
+      drawIcon(output, selectedIcon, 2.93);
+
+      const link = document.createElement('a');
+      link.download = 'icon.png';
+      link.href = output.toDataURL('image/png');
+      link.click();
+    }
+
+    // 初期描画
+    for (let i = 1; i <= 8; i++) {
+      drawIcon(document.getElementById('icon' + i), i);
+    }
+    selectIcon(1);
+  </script>
+</body>
+</html>

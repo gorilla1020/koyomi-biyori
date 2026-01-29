@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "KoyomiMaster",
-    "slug": "KoyomiMaster",
+    "name": "こよみ日和",
+    "slug": "koyomi-biyori",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -13,7 +13,8 @@
       "backgroundColor": "#ffffff"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.anonymous.KoyomiMaster"
     },
     "android": {
       "adaptiveIcon": {
